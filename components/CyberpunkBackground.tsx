@@ -29,20 +29,20 @@ export default function CyberpunkBackground() {
             linear-gradient(90deg, #ff4d00 1px, transparent 1px)
           `,
           backgroundSize: '100px 100px',
-          opacity: 0.03,
+          opacity: 0.06,
         }}
         animate={{
           backgroundPosition: ['0px 0px', '100px 100px'],
-          opacity: [0.02, 0.05, 0.02],
+          opacity: [0.04, 0.10, 0.04],
         }}
         transition={{
-          duration: 10,
+          duration: 6,
           repeat: Infinity,
           ease: 'linear',
         }}
       />
 
-      {/* Few diagonal sweeps - barely visible */}
+      {/* Few diagonal sweeps - more visible */}
       {[0, 3, 6].map((i) => (
         <motion.div
           key={`diagonal-${i}`}
@@ -52,15 +52,15 @@ export default function CyberpunkBackground() {
             top: `${i * 15}%`,
             left: '-100%',
             transform: 'rotate(-45deg)',
-            opacity: 0.04,
+            opacity: 0.08,
           }}
           animate={{
             left: ['-100%', '100%'],
-            opacity: [0.02, 0.06, 0.02],
+            opacity: [0.06, 0.12, 0.06],
           }}
           transition={{
-            duration: 6 + i,
-            delay: i * 0.5,
+            duration: 4 + i * 0.5,
+            delay: i * 0.3,
             repeat: Infinity,
             ease: 'linear',
           }}

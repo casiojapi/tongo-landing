@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { siteContent } from '../content/site-content'
+import { matrixConfig } from '../content/matrix-config'
 
 export default function MatrixRain() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -15,71 +17,138 @@ export default function MatrixRain() {
     canvas.width = window.innerWidth
     canvas.height = window.innerHeight
 
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
-    const fontSize = 28
-    const totalColumns = Math.floor(canvas.width / fontSize)
-    const drops: number[] = Array.from({ length: totalColumns }, () => Math.random() * -100)
+    const chars = 'abcdefghijklmnopqrstuvwxyz'
+    const easterEggs = siteContent.matrixEasterEggs
+    const fontSize = matrixConfig.fontSize
+    const memeColors = matrixConfig.colors
 
-    // Pre-determine which columns are active (don't change per frame)
-    const activeColumns: boolean[] = Array.from({ length: totalColumns }, (_, i) => {
-      const normalizedPos = Math.abs((i / totalColumns) - 0.5) * 2
-      const activeProbability = 0.2 + (0.6 * normalizedPos) // More active at edges
-      return Math.random() < activeProbability
-    })
+    // Array of individual falling items (chars OR word letters)
+    type FallingItem = {
+      x: number
+      y: number
+      char: string
+      color: string
+      opacity: number
+    }
 
-    // Store current character for each column (persist across frames)
-    const currentChars: string[] = Array.from({ length: totalColumns }, () =>
-      chars[Math.floor(Math.random() * chars.length)]
-    )
-    let frameCount = 0
+    const fallingItems: FallingItem[] = []
+
+    // Spawn a new item (char or word)
+    function spawnItem(x: number) {
+      if (!canvas) return
+      const normalizedPos = Math.abs((x / canvas.width) - 0.5) * 2
+      const color = memeColors[Math.floor(Math.random() * memeColors.length)]
+      const opacity = matrixConfig.opacity.baseCenter + (matrixConfig.opacity.baseEdges * normalizedPos)
+
+      // Word chance from config
+      if (Math.random() < matrixConfig.wordChance) {
+        const word = easterEggs[Math.floor(Math.random() * easterEggs.length)]
+        // Add each letter of the word with spacing from config
+        for (let i = 0; i < word.length; i++) {
+          fallingItems.push({
+            x,
+            y: -fontSize * (word.length - i) * matrixConfig.wordLetterSpacing,
+            char: word[i],
+            color,
+            opacity: opacity * matrixConfig.wordOpacityMultiplier,
+          })
+        }
+      } else {
+        // Single character
+        fallingItems.push({
+          x,
+          y: -fontSize,
+          char: chars[Math.floor(Math.random() * chars.length)],
+          color,
+          opacity,
+        })
+      }
+    }
+
+    // Track when each column last spawned (prevent collisions)
+    const numColumns = Math.floor(canvas.width / fontSize)
+    const lastSpawnTime: number[] = Array.from({ length: numColumns }, () => Math.random() * -500)
+
+    // Initialize with density from config
+    for (let i = 0; i < numColumns; i++) {
+      const x = i * fontSize
+      const normalizedPos = Math.abs((i / numColumns) - 0.5) * 2
+      const activeProbability = matrixConfig.initialDensity.center + (matrixConfig.initialDensity.edges * normalizedPos)
+
+      if (Math.random() < activeProbability) {
+        spawnItem(x)
+      }
+    }
 
     let animationId: number
+    let fontLoaded = false
+
+    async function loadFont() {
+      if (document.fonts) {
+        try {
+          await document.fonts.load(`${fontSize}px "Comic Neue"`)
+          fontLoaded = true
+        } catch (e) {
+          fontLoaded = true
+        }
+      } else {
+        fontLoaded = true
+      }
+    }
+
+    let frameCounter = 0
 
     function draw() {
-      if (!ctx || !canvas) return
+      if (!ctx || !canvas || !fontLoaded) return
 
-      frameCount++
+      frameCounter++
 
-      // Clear completely (no trail effect)
       ctx.fillStyle = 'rgba(13, 13, 13, 1)'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      ctx.font = `${fontSize}px "Comic Sans MS", cursive`
-      ctx.fillStyle = '#b9d3d7'
+      ctx.font = `${matrixConfig.fontSize}px ${matrixConfig.fontFamily}`
 
-      // Change characters every 20 frames (slower character changes)
-      if (frameCount % 20 === 0) {
-        for (let i = 0; i < currentChars.length; i++) {
-          if (Math.random() > 0.8) { // Only change 20% of characters
-            currentChars[i] = chars[Math.floor(Math.random() * chars.length)]
+      // Continuous spawning from config
+      if (frameCounter % matrixConfig.spawnRate.checkInterval === 0) {
+        for (let col = 0; col < numColumns; col++) {
+          const normalizedPos = Math.abs((col / numColumns) - 0.5) * 2
+          const spawnChance = matrixConfig.spawnRate.center + (matrixConfig.spawnRate.edges * normalizedPos)
+
+          if (Math.random() < spawnChance && frameCounter - lastSpawnTime[col] > matrixConfig.spawnRate.minFramesBetweenSpawns) {
+            spawnItem(col * fontSize)
+            lastSpawnTime[col] = frameCounter
           }
         }
       }
 
-      for (let i = 0; i < drops.length; i++) {
-        // Only draw if this column is active (no random flickering)
-        if (!activeColumns[i]) {
-          drops[i] += 0.3
-          continue
+      // Draw and update all items
+      for (let i = fallingItems.length - 1; i >= 0; i--) {
+        const item = fallingItems[i]
+
+        if (item.y > 0 && item.y < canvas.height + fontSize) {
+          // Shadow from config
+          if (matrixConfig.shadow.enabled) {
+            ctx.shadowColor = item.color
+            ctx.shadowBlur = matrixConfig.shadow.blur
+            ctx.shadowOffsetX = matrixConfig.shadow.offsetX
+            ctx.shadowOffsetY = matrixConfig.shadow.offsetY
+          }
+
+          ctx.fillStyle = item.color
+          ctx.globalAlpha = item.opacity
+          ctx.fillText(item.char, item.x, item.y)
+
+          if (matrixConfig.shadow.enabled) {
+            ctx.shadowBlur = 0
+          }
         }
 
-        const text = currentChars[i] // Use persistent character
-        const x = i * fontSize
-        const y = drops[i] * fontSize
+        // Move down at configured speed
+        item.y += matrixConfig.fallSpeed
 
-        // Calculate distance from center (0 = center, 1 = edges)
-        const normalizedPos = Math.abs((i / drops.length) - 0.5) * 2
-
-        // Opacity: higher at edges (0.20), lower in center (0.06)
-        const opacity = 0.06 + (0.14 * normalizedPos)
-        ctx.globalAlpha = opacity
-        ctx.fillText(text, x, y)
-
-        drops[i] += 0.3 // Slower fall speed
-
-        if (y > canvas.height && Math.random() > 0.975) {
-          drops[i] = 0
-          currentChars[i] = chars[Math.floor(Math.random() * chars.length)] // New char when resetting
+        // Remove if off screen
+        if (item.y > canvas.height + fontSize) {
+          fallingItems.splice(i, 1)
         }
       }
 
@@ -87,7 +156,9 @@ export default function MatrixRain() {
       animationId = requestAnimationFrame(draw)
     }
 
-    draw()
+    loadFont().then(() => {
+      draw()
+    })
 
     const handleResize = () => {
       canvas.width = window.innerWidth

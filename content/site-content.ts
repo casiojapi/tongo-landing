@@ -88,4 +88,16 @@ export const siteContent = {
     demo: 'https://tongo.cash',
     docs: 'https://docs.tongo.cash',
   },
+
+  matrixEasterEggs: [
+    'the',
+    'indus',
+    'trial',
+    'revo',
+    'lution',
+    'and',
+    'its',
+    'conse',
+    'quences',
+  ],
 }
