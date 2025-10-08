@@ -33,7 +33,7 @@ export default function UseCases() {
 
   return (
     <section className="relative py-24 px-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         <motion.div
           ref={ref}
           initial={{ opacity: 0 }}
@@ -41,7 +41,7 @@ export default function UseCases() {
           transition={{ duration: 0.4 }}
           className="mb-16"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue">
+          <span className="font-mono text-sm uppercase tracking-[0.3em] text-ice-blue block">
             {useCases.label}
           </span>
         </motion.div>

@@ -7,15 +7,15 @@ export default function Hero() {
   const { hero } = siteContent
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-6">
-      <div className="max-w-6xl mx-auto text-center z-10">
+    <section className="relative min-h-[110vh] flex items-center justify-center px-6">
+      <div className="max-w-6xl mx-auto text-center z-10 -mt-32">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="mb-8">
-            <span className="inline-block font-mono text-xs uppercase tracking-[0.3em] text-ice-blue mb-8">
+            <span className="font-mono text-sm uppercase tracking-[0.3em] text-ice-blue mb-8 block">
               {hero.label}
             </span>
           </div>

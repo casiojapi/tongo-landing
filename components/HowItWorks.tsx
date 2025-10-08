@@ -52,7 +52,7 @@ export default function HowItWorks() {
           transition={{ duration: 0.4 }}
           className="mb-16"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue">
+          <span className="font-mono text-sm uppercase tracking-[0.3em] text-ice-blue block">
             {siteContent.howItWorks.label}
           </span>
         </motion.div>

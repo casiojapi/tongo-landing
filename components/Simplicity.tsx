@@ -32,7 +32,7 @@ export default function Simplicity() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.4 }}
         >
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue mb-8 block">
+          <span className="font-mono text-sm uppercase tracking-[0.3em] text-ice-blue mb-8 block">
             {simplicity.label}
           </span>
 

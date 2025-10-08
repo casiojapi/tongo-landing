@@ -21,7 +21,7 @@ export default function Comparison() {
           transition={{ duration: 0.4 }}
           className="mb-16"
         >
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue mb-8 block">
+          <span className="font-mono text-sm uppercase tracking-[0.3em] text-ice-blue mb-8 block">
             {comparison.label}
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight text-white py-4">

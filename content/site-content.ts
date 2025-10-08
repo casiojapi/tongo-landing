@@ -2,8 +2,8 @@ export const siteContent = {
   hero: {
     label: '[zk payments protocol]',
     headline: 'Confidential payments.\nPurely on-chain.',
-    tagline: 'No L3s. No oracles. No TEEs. Just proofs.',
-    description: 'Confidential ERC-20 transfers.\nNo servers between you and the chain.',
+    tagline: 'No L3s. No oracles. No TEEs. Just zk proofs.',
+    description: 'Confidential ERC-20 transfers.\nNo servers between you and your assets.',
     buttons: {
       demo: 'Try demo',
       docs: 'Read docs',
