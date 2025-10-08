@@ -75,7 +75,7 @@ export const siteContent = {
   footer: {
     links: {
       github: 'https://github.com/fatlabsxyz',
-      telegram: 'https://t.me/tongo_protocol',
+      telegram: 'https://t.me/tongoxyz',
       docs: 'https://docs.tongo.cash',
       tongoTwitter: 'https://twitter.com/tongoxyz',
       fatTwitter: 'https://twitter.com/fatsolutionsxyz',
