@@ -41,12 +41,6 @@ export default function CTA() {
               <path strokeLinecap="square" strokeLinejoin="miter" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
           </motion.a>
-
-          <p className="mt-6 text-xs font-mono text-soft-gray">
-            <a href={siteContent.urls.demo} target="_blank" rel="noopener noreferrer" className="hover:text-deep-orange transition-colors">
-              {cta.link}
-            </a>
-          </p>
         </motion.div>
       </div>
     </section>

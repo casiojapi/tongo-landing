@@ -91,7 +91,11 @@ export const siteContent = {
   },
 
   matrixEasterEggs: [
+    'FAT',
+    'fat',
     'the',
+    'numerone',
+    'vllc',
     'indus',
     'trial',
     'revo',

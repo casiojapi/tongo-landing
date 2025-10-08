@@ -1,10 +1,15 @@
 export const matrixConfig = {
+  // Character set for random chars
+  chars: 'abcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()[]{}|\\/<>?~`アオカクケサスソチツトニハホマメヤヨリレワ☺☻♥♦♣♠•◘○◙♂♀♪♫☼►◄↕‼¶§▬↨↑↓→←∟↔▲▼',
+
   // Visual settings
   fontSize: 39,
-  fontFamily: '"Comic Neue", cursive',
+  fontFamily: '"Short Stack", cursive',
 
   // Speed settings
   fallSpeed: 7, // pixels per frame (higher = faster)
+  speedVariation: 0.3, // random speed multiplier range (0.3 = 70%-130% of base speed)
+  horizontalDrift: 0.5, // max horizontal drift in pixels per frame
 
   // Density settings
   initialDensity: {
@@ -26,8 +31,8 @@ export const matrixConfig = {
 
   // Opacity gradient (center to edges)
   opacity: {
-    baseCenter: 0.08, // opacity at center
-    baseEdges: 0.13, // additional opacity at edges
+    baseCenter: 0.06, // opacity at center
+    baseEdges: 0.10, // additional opacity at edges
   },
 
   // Visual effects
