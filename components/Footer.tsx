@@ -1,5 +1,7 @@
 'use client'
 
+import { siteContent } from '../content/site-content'
+
 const FatSolutionsBadge = () => (
   <svg
     width="32"
@@ -19,13 +21,15 @@ const FatSolutionsBadge = () => (
 )
 
 export default function Footer() {
+  const { footer } = siteContent
+
   return (
     <footer className="relative py-16 px-6 border-t border-soft-gray/10">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
           <div className="flex gap-6 items-center">
             <a
-              href="https://github.com/fatsolutions"
+              href={footer.links.github}
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
@@ -33,7 +37,7 @@ export default function Footer() {
               Github
             </a>
             <a
-              href="https://t.me/tongo_protocol"
+              href={footer.links.telegram}
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
@@ -41,7 +45,7 @@ export default function Footer() {
               Telegram
             </a>
             <a
-              href="https://docs.tongo.cash"
+              href={footer.links.docs}
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
@@ -49,7 +53,7 @@ export default function Footer() {
               Docs
             </a>
             <a
-              href="https://twitter.com/tongoxyz"
+              href={footer.links.tongoTwitter}
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
@@ -60,15 +64,15 @@ export default function Footer() {
 
           <div className="flex items-center gap-6">
             <div className="font-mono text-xs uppercase tracking-wider text-soft-gray">
-              Built by Fat Solutions
+              {footer.credits}
             </div>
             <a
-              href="https://twitter.com/fatsolutions"
+              href={footer.links.fatTwitter}
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
             >
-              @fatsolutions
+              {footer.fatTwitterHandle}
             </a>
           </div>
         </div>

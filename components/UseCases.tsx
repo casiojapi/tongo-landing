@@ -3,15 +3,9 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { siteContent } from '../content/site-content'
 
-const useCases = [
-  { title: 'Payrolls', desc: 'Confidential salaries for DAOs' },
-  { title: 'Donations', desc: 'Confidentiality + auditability' },
-  { title: 'Investments', desc: 'Hide allocation sizes' },
-  { title: 'Transfers', desc: 'ERC-20s, no leaks' },
-]
-
-function UseCaseCard({ useCase, index }: { useCase: typeof useCases[0]; index: number }) {
+function UseCaseCard({ useCase, index }: { useCase: typeof siteContent.useCases.cases[0]; index: number }) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-50px' })
 
@@ -26,13 +20,14 @@ function UseCaseCard({ useCase, index }: { useCase: typeof useCases[0]; index: n
     >
       <div className="p-6 border border-soft-gray/10 hover:border-deep-orange transition-all duration-150 h-full bg-jet">
         <h3 className="text-lg font-display font-bold mb-2 text-white">{useCase.title}</h3>
-        <p className="text-soft-gray font-mono text-sm leading-snug">{useCase.desc}</p>
+        <p className="text-soft-gray font-mono text-sm leading-snug">{useCase.description}</p>
       </div>
     </motion.div>
   )
 }
 
 export default function UseCases() {
+  const { useCases } = siteContent
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
 
@@ -47,12 +42,12 @@ export default function UseCases() {
           className="mb-16"
         >
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue">
-            [use cases]
+            {useCases.label}
           </span>
         </motion.div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {useCases.map((useCase, index) => (
+          {useCases.cases.map((useCase, index) => (
             <UseCaseCard key={index} useCase={useCase} index={index} />
           ))}
         </div>

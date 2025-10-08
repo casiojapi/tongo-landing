@@ -3,27 +3,9 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { siteContent } from '../content/site-content'
 
-const steps = [
-  {
-    number: '01',
-    title: 'Encrypt locally',
-    code: 'encrypt()',
-    description: 'on your device. keys stay local.',
-  },
-  {
-    number: '02',
-    title: 'Prove on-chain',
-    code: 'prove()',
-    description: 'starknet verifies zk-proof(). no middle nodes.',
-  },
-  {
-    number: '03',
-    title: 'Send privately',
-    code: 'send()',
-    description: 'sub-second proofs. ~0.000066 USD per send.',
-  },
-]
+const steps = siteContent.howItWorks.steps
 
 function StepCard({ step, index }: { step: typeof steps[0]; index: number }) {
   const ref = useRef(null)
@@ -71,7 +53,7 @@ export default function HowItWorks() {
           className="mb-16"
         >
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue">
-            [execution flow]
+            {siteContent.howItWorks.label}
           </span>
         </motion.div>
 

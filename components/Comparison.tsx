@@ -3,15 +3,10 @@
 import { motion } from 'framer-motion'
 import { useInView } from 'framer-motion'
 import { useRef } from 'react'
+import { siteContent } from '../content/site-content'
 
 export default function Comparison() {
-  const rows = [
-    { label: 'Architecture', tongo: 'Pure on-chain', other: 'External coprocessors' },
-    { label: 'Trust', tongo: 'No servers', other: 'Coprocessor fleet' },
-    { label: 'Cost', tongo: 'Near-zero, predictable', other: 'Heavy, variable' },
-    { label: 'Audit', tongo: 'Optional auditor keys', other: 'Vendor-dependent' },
-    { label: 'UX', tongo: 'ERC-20 native', other: 'Special stacks / bridges' },
-  ]
+  const { comparison } = siteContent
 
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
@@ -27,12 +22,15 @@ export default function Comparison() {
           className="mb-16"
         >
           <span className="font-mono text-xs uppercase tracking-[0.3em] text-ice-blue mb-8 block">
-            [comparison matrix]
+            {comparison.label}
           </span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight text-white">
-            Others rely on external compute.
-            <br />
-            Tongo runs purely on-chain.
+          <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight text-white py-4">
+            {comparison.headline.split('\n').map((line, i) => (
+              <span key={i}>
+                {line}
+                {i < comparison.headline.split('\n').length - 1 && <br />}
+              </span>
+            ))}
           </h2>
         </motion.div>
 
@@ -45,14 +43,14 @@ export default function Comparison() {
           <div className="grid grid-cols-3 border-b border-soft-gray/10 bg-jet">
             <div className="p-4 font-mono text-[10px] uppercase tracking-wider text-soft-gray/50"></div>
             <div className="p-4 font-mono text-[10px] uppercase tracking-wider text-deep-orange border-l border-soft-gray/10">
-              Tongo
+              {comparison.headers.tongo}
             </div>
             <div className="p-4 font-mono text-[10px] uppercase tracking-wider text-soft-gray/50 border-l border-soft-gray/10">
-              FHE/TEE
+              {comparison.headers.other}
             </div>
           </div>
 
-          {rows.map((row, idx) => (
+          {comparison.rows.map((row, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0 }}
