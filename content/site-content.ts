@@ -79,6 +79,7 @@ export const siteContent = {
       docs: 'https://docs.tongo.cash',
       tongoTwitter: 'https://twitter.com/tongoxyz',
       fatTwitter: 'https://twitter.com/fatsolutionsxyz',
+      fatSolutionsWebsite: 'https://fatsolutions.xyz/',
     },
     credits: 'Built by Fat Solutions',
     fatTwitterHandle: '@fatsolutionsxyz',

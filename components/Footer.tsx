@@ -63,9 +63,14 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-6">
-            <div className="font-mono text-xs uppercase tracking-wider text-soft-gray">
+            <a
+              href={footer.links.fatSolutionsWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs uppercase tracking-wider text-soft-gray hover:text-deep-orange transition-colors"
+            >
               {footer.credits}
-            </div>
+            </a>
             <a
               href={footer.links.fatTwitter}
               target="_blank"
