@@ -3,6 +3,7 @@
 import MatrixRain from '../components/MatrixRain'
 import CyberpunkBackground from '../components/CyberpunkBackground'
 import GridBackground from '../components/GridBackground'
+import FixedButtons from '../components/FixedButtons'
 import Hero from '../components/Hero'
 import HowItWorks from '../components/HowItWorks'
 import Comparison from '../components/Comparison'
@@ -17,6 +18,7 @@ export default function Home() {
       <GridBackground />
       <MatrixRain />
       <CyberpunkBackground />
+      <FixedButtons />
 
       <div className="relative z-[100]">
         <Hero />

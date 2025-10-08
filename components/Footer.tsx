@@ -23,7 +23,7 @@ export default function Footer() {
     <footer className="relative py-16 px-6 border-t border-soft-gray/10">
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex gap-6">
+          <div className="flex gap-6 items-center">
             <a
               href="https://github.com/fatsolutions"
               target="_blank"
@@ -48,12 +48,28 @@ export default function Footer() {
             >
               Docs
             </a>
+            <a
+              href="https://twitter.com/tongoxyz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
+            >
+              Twitter
+            </a>
           </div>
 
-          <div className="text-right">
+          <div className="flex items-center gap-6">
             <div className="font-mono text-xs uppercase tracking-wider text-soft-gray">
               Built by Fat Solutions
             </div>
+            <a
+              href="https://twitter.com/fatsolutions"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
+            >
+              @fatsolutions
+            </a>
           </div>
         </div>
       </div>

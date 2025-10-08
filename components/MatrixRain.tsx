@@ -27,10 +27,18 @@ export default function MatrixRain() {
       return Math.random() < activeProbability
     })
 
+    // Store current character for each column (persist across frames)
+    const currentChars: string[] = Array.from({ length: totalColumns }, () =>
+      chars[Math.floor(Math.random() * chars.length)]
+    )
+    let frameCount = 0
+
     let animationId: number
 
     function draw() {
       if (!ctx || !canvas) return
+
+      frameCount++
 
       // Clear completely (no trail effect)
       ctx.fillStyle = 'rgba(13, 13, 13, 1)'
@@ -39,6 +47,15 @@ export default function MatrixRain() {
       ctx.font = `${fontSize}px "Comic Sans MS", cursive`
       ctx.fillStyle = '#b9d3d7'
 
+      // Change characters every 20 frames (slower character changes)
+      if (frameCount % 20 === 0) {
+        for (let i = 0; i < currentChars.length; i++) {
+          if (Math.random() > 0.8) { // Only change 20% of characters
+            currentChars[i] = chars[Math.floor(Math.random() * chars.length)]
+          }
+        }
+      }
+
       for (let i = 0; i < drops.length; i++) {
         // Only draw if this column is active (no random flickering)
         if (!activeColumns[i]) {
@@ -46,7 +63,7 @@ export default function MatrixRain() {
           continue
         }
 
-        const text = chars[Math.floor(Math.random() * chars.length)]
+        const text = currentChars[i] // Use persistent character
         const x = i * fontSize
         const y = drops[i] * fontSize
 
@@ -62,6 +79,7 @@ export default function MatrixRain() {
 
         if (y > canvas.height && Math.random() > 0.975) {
           drops[i] = 0
+          currentChars[i] = chars[Math.floor(Math.random() * chars.length)] // New char when resetting
         }
       }
 

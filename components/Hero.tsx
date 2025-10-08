@@ -17,7 +17,7 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-mono font-bold tracking-tight text-white mb-8 leading-[0.9]">
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-mono font-bold tracking-tight text-white mb-12 leading-[1.1]">
             Confidential payments.
             <br />
             Pure on-chain.
