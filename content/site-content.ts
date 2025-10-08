@@ -74,14 +74,14 @@ export const siteContent = {
 
   footer: {
     links: {
-      github: 'https://github.com/fatsolutions',
+      github: 'https://github.com/fatlabsxyz',
       telegram: 'https://t.me/tongo_protocol',
       docs: 'https://docs.tongo.cash',
       tongoTwitter: 'https://twitter.com/tongoxyz',
-      fatTwitter: 'https://twitter.com/fatsolutions',
+      fatTwitter: 'https://twitter.com/fatsolutionsxyz',
     },
     credits: 'Built by Fat Solutions',
-    fatTwitterHandle: '@fatsolutions',
+    fatTwitterHandle: '@fatsolutionsxyz',
   },
 
   urls: {
