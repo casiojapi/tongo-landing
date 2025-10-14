@@ -1,9 +1,9 @@
 export const siteContent = {
   hero: {
-    label: '[zk payments protocol]',
+    label: '[finally, confidential ERC-20s]',
     headline: 'Confidential payments.\nPurely on-chain.',
-    tagline: 'No L3s. No oracles. No TEEs. Just zk proofs.',
-    description: 'Confidential ERC-20 transfers.\nNo servers between you and your assets.',
+    tagline: 'no trusted setup. no oracles. no TEEs. no external servers.',
+    description: 'ElGamal encryption + zero-knowledge proofs.\nHidden amounts. Optional auditor keys.',
     buttons: {
       demo: 'Try demo',
       docs: 'Read docs',
@@ -15,47 +15,47 @@ export const siteContent = {
     steps: [
       {
         number: '01',
-        code: 'encrypt()',
-        title: 'Encrypt locally',
-        description: 'on your device. keys stay local.',
+        code: 'fund()',
+        title: 'Fund',
+        description: 'convert ERC-20 to encrypted balance.',
       },
       {
         number: '02',
-        code: 'prove()',
-        title: 'Prove on-chain',
-        description: 'starknet verifies zk-proof(). no middleman.',
+        code: 'transfer()',
+        title: 'Transfer',
+        description: 'send hidden amounts. ~0.005¢ per transfer.',
       },
       {
         number: '03',
-        code: 'send()',
-        title: 'Send privately',
-        description: 'sub-second proofs. ~0.00066 USD per send.',
+        code: 'withdraw()',
+        title: 'Withdraw',
+        description: 'convert back to standard ERC-20.',
       },
     ],
   },
 
   comparison: {
     label: '[comparison matrix]',
-    headline: 'Others rely on external compute.\nTongo runs purely on-chain.',
+    headline: 'ElGamal encryption.\nVerified on-chain.',
     headers: {
       tongo: 'Tongo',
-      other: 'FHE/TEE (ZAMA, Inco, etc)',
+      other: 'FHE/TEE solutions',
     },
     rows: [
-      { label: 'Architecture', tongo: 'Purely on-chain', other: 'External coprocessors' },
-      { label: 'Trust', tongo: 'No servers - permissionless', other: 'Coprocessor fleet' },
-      { label: 'Cost', tongo: 'Near-zero, predictable', other: 'Heavy, variable' },
-      { label: 'Compliance', tongo: 'Optional auditor keys', other: 'Vendor-dependent' },
-      { label: 'UX', tongo: 'ERC-20 native', other: 'Special stacks / bridges' },
+      { label: 'Setup', tongo: 'No trusted ceremony', other: 'Trusted setup / TEEs' },
+      { label: 'Verification', tongo: '~120K Cairo steps', other: 'External coprocessors' },
+      { label: 'Privacy', tongo: 'client-side proving (t < 1s)', other: 'Delegated encryption' },
+      { label: 'Compliance', tongo: 'Auditor keys + selective disclosure', other: 'Vendor-dependent' },
     ],
   },
 
   useCases: {
     label: '[use cases]',
     cases: [
-      { title: 'Payrolls', description: 'Confidential salaries for DAOs' },
-      { title: 'Donations', description: 'Confidentiality + auditability' },
-      { title: 'Transfers', description: 'Hidden ERC-20 balances' },
+      { title: 'Payroll', description: 'Private salary payments' },
+      { title: 'Compliance', description: 'Auditable private transfers' },
+      { title: 'DeFi', description: 'Hidden trade amounts' },
+      { title: 'Treasury', description: 'Confidential DAO spending' },
     ],
   },
 
@@ -69,7 +69,7 @@ export const siteContent = {
   cta: {
     headline: 'Experience confidentiality,\ndone right.',
     buttonText: 'Try demo',
-    link: 'tongo.cash',
+    link: 'demo.tongo.cash',
   },
 
   footer: {
@@ -86,7 +86,7 @@ export const siteContent = {
   },
 
   urls: {
-    demo: 'https://tongo.cash',
+    demo: 'https://demo.tongo.cash',
     docs: 'https://docs.tongo.cash',
   },
 
