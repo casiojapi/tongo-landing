@@ -1,7 +1,7 @@
 {
   "name": "tongo-landing",
   "version": "1.0.0",
-  "description": "Tongo – Confidential Payments, Pure On-Chain",
+  "description": "Tongo — confidential payments for ERC-20 tokens on Starknet",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -19,7 +19,6 @@
   "packageManager": "pnpm@10.11.0",
   "dependencies": {
     "autoprefixer": "^10.4.21",
-    "framer-motion": "^12.23.22",
     "next": "^15.5.4",
     "postcss": "^8.5.6",
     "react": "^19.2.0",

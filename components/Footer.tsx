@@ -1,85 +1,71 @@
-'use client'
-
+import Image from 'next/image'
 import { siteContent } from '../content/site-content'
-
-const FatSolutionsBadge = () => (
-  <svg
-    width="32"
-    height="32"
-    viewBox="0 0 8 8"
-    xmlns="http://www.w3.org/2000/svg"
-    className="inline-block"
-    style={{ imageRendering: 'pixelated' }}
-  >
-    <rect width="8" height="8" fill="#0d0d0d" />
-    <rect x="1" y="1" width="6" height="1" fill="#ff4d00" />
-    <rect x="1" y="3" width="4" height="1" fill="#ff4d00" />
-    <rect x="1" y="5" width="5" height="1" fill="#ff4d00" />
-    <rect x="6" y="3" width="1" height="4" fill="#ff693a" />
-    <rect x="5" y="6" width="1" height="1" fill="#ff693a" />
-  </svg>
-)
 
 export default function Footer() {
   const { footer } = siteContent
 
   return (
-    <footer className="relative py-16 px-6 border-t border-soft-gray/10">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex gap-6 items-center">
-            <a
-              href={footer.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
-            >
-              Github
-            </a>
-            <a
-              href={footer.links.telegram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
-            >
-              Telegram
-            </a>
-            <a
-              href={footer.links.docs}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
-            >
-              Docs
-            </a>
-            <a
-              href={footer.links.tongoTwitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
-            >
-              Twitter
-            </a>
+    <footer className="relative border-t border-line bg-jet-deep/60 px-6 py-16">
+      <div className="mx-auto max-w-page">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+          <div>
+            <div className="flex items-center gap-3">
+              <Image
+                src="/tongo-mark.png"
+                alt=""
+                width={24}
+                height={24}
+                style={{ imageRendering: 'pixelated' }}
+              />
+              <Image
+                src="/tongo-wordmark.png"
+                alt="Tongo"
+                width={72}
+                height={23}
+                style={{ imageRendering: 'pixelated' }}
+              />
+            </div>
+            <p className="body-text mt-5 max-w-xs">{footer.tagline}</p>
           </div>
 
-          <div className="flex items-center gap-6">
-            <a
-              href={footer.links.fatSolutionsWebsite}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs uppercase tracking-wider text-soft-gray hover:text-deep-orange transition-colors"
-            >
-              {footer.credits}
-            </a>
-            <a
-              href={footer.links.fatTwitter}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-xs text-soft-gray hover:text-deep-orange transition-colors uppercase tracking-wider"
-            >
-              {footer.fatTwitterHandle}
-            </a>
-          </div>
+          {footer.groups.map((group) => (
+            <div key={group.title}>
+              <h3 className="eyebrow">{group.title}</h3>
+              <ul className="mt-5 space-y-3">
+                {group.links.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-mono text-xs uppercase tracking-[0.12em] text-muted transition-colors hover:text-deep-orange"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-line pt-7 sm:flex-row sm:items-center">
+          <a
+            href={footer.fatSolutionsWebsite}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs uppercase tracking-[0.12em] text-subtle transition-colors hover:text-deep-orange"
+          >
+            {footer.credits}
+          </a>
+          <a
+            href={footer.fatTwitter}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs tracking-[0.08em] text-subtle transition-colors hover:text-deep-orange"
+          >
+            {footer.fatTwitterHandle}
+          </a>
         </div>
       </div>
     </footer>
